@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Hitech SI</title>
+  <link rel="stylesheet" href="styleResultado.css">
+  <script defer src="global.js"></script>
+  <script defer>
+    function randomBetween(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    const loadingTextos = {
+      cam: 'PROTEGENDO A CAMERA',
+      serv: 'PROTEGENDO O SERVIDOR',
+      login: 'FORTALECENDO O LOGIN',
+      ponto: 'LIBERANDO PONTO DE ACESSO',
+      sci: 'CORRIGINDO SCI',
+      face: 'VALIDANDO FACIAIS'
+    };
+
+    function preencherValoresIniciais() {
+      const resultados = {
+        camPro: AppState.get('camPro') ?? 0,
+        camDes: AppState.get('camDes') ?? randomBetween(3, 10),
+        servPro: AppState.get('servPro') ?? 0,
+        servDes: AppState.get('servDes') ?? randomBetween(3, 10),
+        pontoUso: AppState.get('pontoUso') ?? randomBetween(0, 60),
+        pontoLivre: AppState.get('pontoLivre') ?? randomBetween(0, 60),
+        sciFunc: AppState.get('sciFunc') ?? randomBetween(0, 40),
+        sciDef: AppState.get('sciDef') ?? randomBetween(0, 10),
+        loginForte: AppState.get('loginForte') ?? randomBetween(0, 10),
+        loginFraco: AppState.get('loginFraco') ?? randomBetween(5, 40),
+        faceValida: AppState.get('faceValida') ?? randomBetween(0, 60),
+        faceInvalida: AppState.get('faceInvalida') ?? randomBetween(0, 5)
+      };
+      AppState.setMany(resultados);
+      return resultados;
+    }
+
+    function updateCardValues(valores) {
+      document.getElementById('cam-pro').textContent = valores.camPro;
+      document.getElementById('cam-des').textContent = valores.camDes;
+      document.getElementById('serv-pro').textContent = valores.servPro;
+      document.getElementById('serv-des').textContent = valores.servDes;
+      document.getElementById('login-forte').textContent = valores.loginForte;
+      document.getElementById('login-fraco').textContent = valores.loginFraco;
+      document.getElementById('ponto-uso').textContent = valores.pontoUso;
+      document.getElementById('ponto-livre').textContent = valores.pontoLivre;
+      document.getElementById('sci-func').textContent = valores.sciFunc;
+      document.getElementById('sci-def').textContent = valores.sciDef;
+      document.getElementById('face-valida').textContent = valores.faceValida;
+      document.getElementById('face-invalida').textContent = valores.faceInvalida;
+    }
+
+    function highlightIfAtivo(tipo, ativo) {
+      const el = document.querySelector(`.resultado-card[data-tipo="${tipo}"]`);
+      if (el) {
+        if (ativo) {
+          el.classList.add('ok');
+        } else {
+          el.classList.remove('ok');
+        }
+      }
+    }
+
+    function showLoading(texto) {
+      const loading = document.getElementById('carregando');
+      loading.classList.add('ativo');
+      document.getElementById('carregando-text').textContent = texto;
+    }
+
+    function hideLoading() {
+      document.getElementById('carregando').classList.remove('ativo');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const nomeLogin = AppState.get('login') || '';
+      document.getElementById('nome-usuario').textContent = nomeLogin.toUpperCase();
+
+      let valores = preencherValoresIniciais();
+      updateCardValues(valores);
+
+      // Corrige highlights iniciais (todos brancos no início)
+      highlightIfAtivo('cam', valores.camDes === 0);
+      highlightIfAtivo('serv', valores.servDes === 0);
+      highlightIfAtivo('login', valores.loginFraco === 0);
+      highlightIfAtivo('ponto', valores.pontoLivre === 0);
+      highlightIfAtivo('sci', valores.sciDef === 0);
+      highlightIfAtivo('face', valores.faceInvalida === 0);
+
+      document.querySelectorAll('.resultado-card[data-tipo]').forEach(function(card) {
+        card.addEventListener('click', function() {
+          const tipo = card.getAttribute('data-tipo');
+          let textoLoading = loadingTextos[tipo] || 'PROCESSANDO';
+
+          showLoading(textoLoading);
+
+          setTimeout(() => {
+            if (tipo === 'cam') {
+              valores.camPro += valores.camDes;
+              valores.camDes = 0;
+              AppState.set('camPro', valores.camPro);
+              AppState.set('camDes', valores.camDes);
+              highlightIfAtivo('cam', true);
+            } else if (tipo === 'serv') {
+              valores.servPro += valores.servDes;
+              valores.servDes = 0;
+              AppState.set('servPro', valores.servPro);
+              AppState.set('servDes', valores.servDes);
+              highlightIfAtivo('serv', true);
+            } else if (tipo === 'login') {
+              valores.loginForte += valores.loginFraco;
+              valores.loginFraco = 0;
+              AppState.set('loginForte', valores.loginForte);
+              AppState.set('loginFraco', valores.loginFraco);
+              highlightIfAtivo('login', true);
+            } else if (tipo === 'ponto') {
+              valores.pontoUso += valores.pontoLivre;
+              valores.pontoLivre = 0;
+              AppState.set('pontoUso', valores.pontoUso);
+              AppState.set('pontoLivre', valores.pontoLivre);
+              highlightIfAtivo('ponto', true);
+            } else if (tipo === 'sci') {
+              valores.sciFunc += valores.sciDef;
+              valores.sciDef = 0;
+              AppState.set('sciFunc', valores.sciFunc);
+              AppState.set('sciDef', valores.sciDef);
+              highlightIfAtivo('sci', true);
+            } else if (tipo === 'face') {
+              valores.faceValida += valores.faceInvalida;
+              valores.faceInvalida = 0;
+              AppState.set('faceValida', valores.faceValida);
+              AppState.set('faceInvalida', valores.faceInvalida);
+              highlightIfAtivo('face', true);
+            }
+            updateCardValues(valores);
+            hideLoading();
+          }, 1100);
+        });
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="header-bar">
+    <div class="header-title">HITECH SI</div>
+    <div class="header-login">
+      <span id="nome-usuario"></span>
+    </div>
+  </div>
+  <div class="resultado-content">
+    <div class="card-container">
+      <button class="resultado-card" data-tipo="cam">
+        <div>
+          <div>CAMERAS PROTEGIDAS: <span id="cam-pro"></span></div>
+          <div>CAMERAS DESPROTEGIDAS: <span id="cam-des"></span></div>
+        </div>
+        <img src="https://cdn.jsdelivr.net/gh/Is44cNascimento/cdn-hitechsi@main/camera.svg" class="icon" alt="Câmera">
+      </button>
+      <button class="resultado-card" data-tipo="serv">
+        <div>
+          <div>SERVIDORES PROTEGIDOS: <span id="serv-pro"></span></div>
+          <div>SERVIDORES DESPROTEGIDOS: <span id="serv-des"></span></div>
+        </div>
+        <img src="https://cdn.jsdelivr.net/gh/Is44cNascimento/cdn-hitechsi@main/server.svg" class="icon" alt="Servidor">
+      </button>
+      <button class="resultado-card" data-tipo="login">
+        <div>
+          <div>LOGIN FORTE: <span id="login-forte"></span></div>
+          <div>LOGIN FRACO: <span id="login-fraco"></span></div>
+        </div>
+        <img src="https://cdn.jsdelivr.net/gh/Is44cNascimento/cdn-hitechsi@main/login.svg" class="icon" alt="Login">
+      </button>
+    </div>
+    <div class="middle-loading-holder">
+      <div id="carregando" class="">
+        <div class="spinner"></div>
+        <div id="carregando-text"></div>
+      </div>
+    </div>
+    <div class="card-container">
+      <button class="resultado-card" data-tipo="ponto">
+        <div>
+          <div>PONTO DE ACESSO EM USO: <span id="ponto-uso"></span></div>
+          <div>PONTO DE ACESSO LIVRE: <span id="ponto-livre"></span></div>
+        </div>
+        <img src="https://cdn.jsdelivr.net/gh/Is44cNascimento/cdn-hitechsi@main/ethernet.svg" class="icon" alt="Ethernet">
+      </button>
+      <button class="resultado-card" data-tipo="sci">
+        <div>
+          <div>SCI FUNCIONAL: <span id="sci-func"></span></div>
+          <div>SCI COM DEFEITO: <span id="sci-def"></span></div>
+        </div>
+        <img src="https://cdn.jsdelivr.net/gh/Is44cNascimento/cdn-hitechsi@main/incendio.svg" class="icon" alt="Incêndio">
+      </button>
+      <button class="resultado-card" data-tipo="face">
+        <div>
+          <div>FACIAIS VALIDAS: <span id="face-valida"></span></div>
+          <div>FACIAIS INVALIDAS: <span id="face-invalida"></span></div>
+        </div>
+        <img src="https://cdn.jsdelivr.net/gh/Is44cNascimento/cdn-hitechsi@main/facial.svg" class="icon" alt="Facial">
+      </button>
+    </div>
+  </div>
+</body>
+</html>

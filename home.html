@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Hitech SI</title>
+  <link rel="stylesheet" href="styleHome.css">
+  <script defer src="global.js"></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', function() {
+      const nomeLogin = AppState.get('login') || '';
+      document.getElementById('nome-usuario').textContent = nomeLogin.toUpperCase()  ;
+      var diasDepois = Math.floor(Math.random() * 20) + 1;
+      document.getElementById('vencimento').textContent = 'Vencimento da mensalidade: ' + diasDepois + ' dias depois';
+    });
+  </script>
+</head>
+<body>
+  <div class="header-bar">
+    <div class="header-title">HITECH SI</div>
+    <div class="header-login">
+      <span id="nome-usuario"></span>
+    </div>
+  </div>
+  <div class="home-content">
+    <div class="mensalidade-info">
+      <span id="vencimento"></span>
+    </div>
+    <div class="varredura-btn">
+      <button id="btn-varredura" onclick="window.location.href='resultado.html'">INICIAR VARRREDURA</button>
+    </div>
+  </div>
+</body>
+</html>

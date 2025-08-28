@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #726f6f;
+  font-family: Arial, Helvetica, sans-serif;
+  width: 100vw;
+  height: 100vh;
+}
+
+.header-bar {
+  width: 100vw;
+  height: 55px;
+  background: #e15555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.header-title {
+  font-weight: bold;
+  font-size: 26px;
+  color: #000;
+  text-align: center;
+  flex: 1;
+}
+
+.header-login {
+  position: absolute;
+  right: 35px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.home-content {
+  width: 100vw;
+  height: calc(100vh - 55px);
+  position: relative;
+}
+
+.mensalidade-info {
+  position: absolute;
+  top: 35px;
+  right: 35px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: right;
+  line-height: 1.2;
+}
+
+.varredura-btn {
+  position: absolute;
+  top: 45%;
+  left: 0;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#btn-varredura {
+  width: 220px;
+  padding: 10px 0;
+  background: linear-gradient(#fff, #b1b1b1);
+  border: none;
+  border-radius: 2px;
+  color: #000;
+  font-weight: bold;
+  font-size: 15px;
+  box-shadow: 2px 2px 8px #2224;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#btn-varredura:hover {
+  background: linear-gradient(#eaeaea, #888);
+}

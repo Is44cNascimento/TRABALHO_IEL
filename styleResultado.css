@@ -1,0 +1,138 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #726f6f;
+  font-family: Arial, Helvetica, sans-serif;
+  width: 100vw;
+  height: 100vh;
+}
+
+.header-bar {
+  width: 100vw;
+  height: 55px;
+  background: #e15555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.header-title {
+  font-weight: bold;
+  font-size: 26px;
+  color: #000;
+  text-align: center;
+  flex: 1;
+}
+
+.header-login {
+  position: absolute;
+  right: 35px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.resultado-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100vw;
+  height: calc(100vh - 55px);
+  gap: 45px;
+  margin-top: 40px;
+  position: relative;
+}
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.resultado-card {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 2px 2px 8px #2223;
+  width: 300px;
+  min-height: 75px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 18px 16px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: box-shadow 0.2s, filter 0.2s, background 0.2s, color 0.2s;
+}
+.resultado-card:focus {
+  filter: brightness(0.96);
+}
+.resultado-card.ok {
+  background: #2ecc40 !important;
+  color: #fff;
+}
+.resultado-card.ok .icon {
+  filter: brightness(0) invert(1);
+}
+
+.resultado-card .icon {
+  width: 55px;
+  height: 55px;
+  margin-left: 22px;
+  user-select: none;
+  pointer-events: none;
+}
+.resultado-card[tabindex="-1"] {
+  cursor: default;
+  background: #fff !important;
+  color: #222;
+}
+
+/* Loading */
+.middle-loading-holder {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+#carregando {
+  display: none;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 5;
+}
+#carregando.ativo {
+  display: flex;
+}
+.spinner {
+  margin: 0 auto 10px auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 6px solid #222;
+  border-top: 6px solid #726f6f;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
+#carregando-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: #222;
+  text-align: center;
+  margin-top: 6px;
+  text-shadow: 1px 2px 3px #fff7;
+}

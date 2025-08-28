@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Hitech SI</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="global.js"></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('login-form');
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const login = document.getElementById('login').value;
+        AppState.set('login', login);
+        window.location.href = 'home.html';
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="login-container">
+    <h2>HITECH SI</h2>
+    <form id="login-form">
+      <input type="text" id="login" name="login" placeholder="LOGIN" autocomplete="username" required>
+      <input type="password" id="senha" name="senha" placeholder="SENHA" autocomplete="current-password" required>
+      <button type="submit" onclick="window.location.href='home.html'">ENTRAR</button>
+    </form>
+  </div>
+</body>
+</html>
